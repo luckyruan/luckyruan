@@ -1,18 +1,16 @@
 <h1 align="center">luckyruan</h1>
 
-<p align="center">Go 后端 · Agent 工具调用 · C++ 并发执行</p>
+<p align="center">Go 后端 · 任务调度 · 数据库事务 · 异步处理</p>
 
 ## 精选项目
 
-| 项目 | 实现与验证 |
-| --- | --- |
-| **[Go AI Gateway 与工具调用 Agent](https://github.com/luckyruan/go-ai-gateway)**<br>Go · Redis · PostgreSQL · SSE | 两轮工具调用、模型网关限流、多上游切换。<br>[本地 Mock 演示](https://github.com/luckyruan/go-ai-gateway#快速启动) · [核心实现](https://github.com/luckyruan/go-ai-gateway/blob/main/internal/api/server.go) · [![Go checks](https://github.com/luckyruan/go-ai-gateway/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luckyruan/go-ai-gateway/actions/workflows/ci.yml) |
-| **[C++ Agent 工具工作流执行器](https://github.com/luckyruan/cpp-agent-workflow)**<br>C++20 · DAG · CMake | 并发执行 JSON 工具计划，校验依赖、回填结果并隔离分支故障。<br>[示例计划](https://github.com/luckyruan/cpp-agent-workflow/blob/main/examples/workflow.json) · [复现步骤](https://github.com/luckyruan/cpp-agent-workflow#运行) · [![C++ checks](https://github.com/luckyruan/cpp-agent-workflow/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/luckyruan/cpp-agent-workflow/actions/workflows/ci.yml) |
+| 项目 | 核心实现 | 运行与验证 |
+| --- | --- | --- |
+| **[分布式任务调度平台](https://github.com/luckyruan/go-cloud-scheduler)** | Go、PostgreSQL、Cron。支持多 Worker 领取、心跳续租、超时接管和有限重试。 | [运行说明](https://github.com/luckyruan/go-cloud-scheduler#快速启动) · [测试记录](https://github.com/luckyruan/go-cloud-scheduler/actions/workflows/ci.yml) |
+| **[订单库存与可靠事件平台](https://github.com/luckyruan/go-order-outbox)** | Go、PostgreSQL。库存变更与 Outbox 事件在同一事务提交，接收端用 Inbox 去重。 | [运行说明](https://github.com/luckyruan/go-order-outbox#readme) · [测试记录](https://github.com/luckyruan/go-order-outbox/actions/workflows/ci.yml) |
+| **[大文件分片上传与断点续传](https://github.com/luckyruan/go-resumable-upload)** | Go、PostgreSQL。支持补传缺失分片、流式合并、SHA-256 校验和 HTTP Range 下载。 | [运行说明](https://github.com/luckyruan/go-resumable-upload#readme) · [测试记录](https://github.com/luckyruan/go-resumable-upload/actions/workflows/ci.yml) |
 
-## 更多项目
+## Java 后端项目
 
-- [订单库存与可靠事件平台](https://github.com/luckyruan/go-order-outbox) · 库存事务与 Outbox/Inbox
-- [分布式任务调度平台](https://github.com/luckyruan/go-cloud-scheduler) · Cron、Worker 续租与重试
-- [大文件断点续传](https://github.com/luckyruan/go-resumable-upload) · 分片、流式合并与 Range 下载
-- [秒杀预约系统](https://github.com/luckyruan/flash-sale-platform) · Redis Lua 与 RabbitMQ
-- [短链接平台](https://github.com/luckyruan/shortlink-platform) · Cache-Aside、访问统计与限流
+- 基于 Redis Lua 预扣库存，使用 RabbitMQ 异步处理预约和订单超时取消。 [秒杀预约系统](https://github.com/luckyruan/flash-sale-platform)
+- 实现短码生成、缓存查询、访问统计和创建限流。 [短链接平台](https://github.com/luckyruan/shortlink-platform)
